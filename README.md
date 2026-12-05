@@ -28,6 +28,14 @@ Sentinel is an undergraduate Computer Science project demonstrating simulated on
 
 The application will not start without `MONGODB_URI`. No fake database mode is presented as connected. MongoDB Atlas is the intended persistence layer.
 
+### Repair an obsolete MongoDB index
+
+If registration reports `E11000 ... index: username_1 dup key: { username: null }`, the target database has an index left by an older schema. Set `MONGODB_URI` in your local `.env` to a valid Atlas connection string, then run `npm run repair:indexes`. This drops only `users.username_1` and preserves all documents. The command prints the database name it connected to. A URI ending in `.mongodb.net/` without a database name defaults to `test`.
+
+### Reset demonstration data and preserve staff
+
+To erase all application data in a named database while retaining existing administrator and investigator user records, run `npm run reset:data -- test` (replace `test` with the exact target database name). The script explicitly selects that database even if the URI path names another one, refuses to proceed if it finds no staff users, removes the obsolete `username_1` index, and restores the default fraud rules. Customer users, simulated accounts, transactions, alerts, investigations, notifications, and audit logs are deleted. This is destructive and cannot be undone. In PowerShell, if script execution policy blocks `npm`, use `npm.cmd run reset:data -- test`.
+
 ## Roles and access
 
 - **Customer:** self-register, view a simulated balance and history, make transfers, receive security alerts, update profile, and change password.
