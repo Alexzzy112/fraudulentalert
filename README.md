@@ -19,7 +19,7 @@ Sentinel is an undergraduate Computer Science project demonstrating simulated on
 
 1. Install dependencies: `npm install`
 2. Copy `.env.example` to `.env`.
-3. Set `MONGODB_URI` to your database connection string, including the intended database name after the host (for example, `...mongodb.net/fraud_alert_system?retryWrites=true&w=majority`). The app refuses a URI with no database path instead of silently using MongoDB's default `test` database. Use a database user with only the permissions this project needs and allow your development IP in Atlas.
+3. Set `MONGODB_URI` to your database connection string, including the intended database name after the host (for example, `...mongodb.net/fraud_alert_system?retryWrites=true&w=majority`). If the URI has no database path, the app uses `MONGODB_DB_NAME` or defaults to `test`. Use a database user with only the permissions this project needs and allow your development IP in Atlas.
 4. Set `JWT_SECRET` to a private random value with at least 32 characters.
 5. Set unique staff emails and strong passwords (at least 12 characters) for `SEED_ADMIN_*` and `SEED_INVESTIGATOR_*`. The seed script refuses placeholder passwords. Do not commit `.env`.
 6. Create staff accounts and default detection rules: `npm run seed`

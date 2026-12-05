@@ -10,9 +10,9 @@ async function connectDatabase() {
   if (!['mongodb:', 'mongodb+srv:'].includes(uri.protocol)) {
     throw new Error('MONGODB_URI must use mongodb:// or mongodb+srv://.');
   }
-  const databaseName = decodeURIComponent(uri.pathname.replace(/^\/+/, ''));
-  if (!databaseName) {
-    throw new Error('MONGODB_URI must name a database after the hostname (for example, .mongodb.net/fraud_alert_system). Refusing to fall back to MongoDB default database "test".');
+  const databaseName = decodeURIComponent(uri.pathname.replace(/^\/+/, '')) || process.env.MONGODB_DB_NAME || 'test';
+  if (!uri.pathname.replace(/^\/+/, '') && !process.env.MONGODB_DB_NAME) {
+    console.warn('MONGODB_URI has no database name; using MongoDB default database: test');
   }
   await mongoose.connect(process.env.MONGODB_URI, { dbName: databaseName, serverSelectionTimeoutMS: 10000 });
   console.log(`MongoDB connected to database: ${mongoose.connection.db.databaseName}`);
