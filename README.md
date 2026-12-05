@@ -28,6 +28,8 @@ Sentinel is an undergraduate Computer Science project demonstrating simulated on
 
 The application will not start without `MONGODB_URI`. No fake database mode is presented as connected. MongoDB Atlas is the intended persistence layer.
 
+To ensure the administrator configured by `SEED_ADMIN_EMAIL` exists in a database and set its password to `SEED_ADMIN_PASSWORD`, run `npm run reset:admin -- <database-name>` (for example, `npm run reset:admin -- test`). It creates the admin if missing or updates that admin's password; it refuses to change an account with a different role and never prints the password.
+
 ### Repair an obsolete MongoDB index
 
 If registration reports a duplicate-key error for the obsolete `username_1` or `referralCode_1` user index, run `npm run repair:indexes -- <database-name>` (for this deployment, `npm run repair:indexes -- test`). This removes only those exact legacy unique indexes and preserves all user documents. It uses the URI credentials in local `.env`, prints the selected database, and refuses an unexpected index definition.
