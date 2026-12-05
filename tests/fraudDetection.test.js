@@ -1,0 +1,3 @@
+const test=require('node:test');const assert=require('node:assert/strict');const {classify,scoreRules}=require('../services/riskScoring');
+test('risk bands use the configured prototype boundaries',()=>{assert.equal(classify(0),'low');assert.equal(classify(29),'low');assert.equal(classify(30),'medium');assert.equal(classify(59),'medium');assert.equal(classify(60),'high');assert.equal(classify(79),'high');assert.equal(classify(80),'critical');assert.equal(classify(100),'critical');});
+test('rule points sum and risk score is capped at 100',()=>{assert.equal(scoreRules([{points:30},{points:25}]),55);assert.equal(scoreRules([{points:80},{points:35}]),100);assert.equal(scoreRules([]),0);});

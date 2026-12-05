@@ -1,0 +1,4 @@
+const jwt=require('jsonwebtoken'); const {User}=require('../models');
+async function authenticate(req,res,next){try{const header=req.headers.authorization||'';if(!/^Bearer\s+\S+$/.test(header))return res.status(401).json({success:false,message:'Sign in to continue.'});const payload=jwt.verify(header.replace(/^Bearer\s+/i,''),process.env.JWT_SECRET);const user=await User.findById(payload.sub);if(!user||user.status!=='active')return res.status(401).json({success:false,message:'Account unavailable.'});req.user=user;next();}catch(e){res.status(401).json({success:false,message:'Session expired. Please sign in again.'});}}
+const allow=(...roles)=>(req,res,next)=>roles.includes(req.user?.role)?next():res.status(403).json({success:false,message:'You do not have permission to perform this action.'});
+module.exports={authenticate,allow};
