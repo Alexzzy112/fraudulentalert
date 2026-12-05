@@ -30,7 +30,7 @@ The application will not start without `MONGODB_URI`. No fake database mode is p
 
 ### Repair an obsolete MongoDB index
 
-If registration reports `E11000 ... index: username_1 dup key: { username: null }`, the target database has an index left by an older schema. Set `MONGODB_URI` in your local `.env` to a valid Atlas connection string, then run `npm run repair:indexes`. This drops only `users.username_1` and preserves all documents. The command prints the database name it connected to. A URI ending in `.mongodb.net/` without a database name defaults to `test`.
+If registration reports a duplicate-key error for the obsolete `username_1` or `referralCode_1` user index, run `npm run repair:indexes -- <database-name>` (for this deployment, `npm run repair:indexes -- test`). This removes only those exact legacy unique indexes and preserves all user documents. It uses the URI credentials in local `.env`, prints the selected database, and refuses an unexpected index definition.
 
 ### Reset demonstration data and preserve staff
 
